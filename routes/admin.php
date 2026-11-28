@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\TimeController;
 use App\Http\Controllers\Admin\PasswordController;
 use App\Http\Controllers\Admin\MailinfoController;
 use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\AnnouncementCategoryController;
+use App\Http\Controllers\Admin\AnnouncementController;
 
 // // Admin 認証不要
 // Route::group(['prefix' => 'admin'], function() {
@@ -61,4 +63,7 @@ Route::middleware('auth:admin')->prefix('admin')->group(function () {
 
     Route::get('/mailinfo', [MailinfoController::class, 'edit'])->name('admin.mailinfo_edit');
     Route::patch('/mailinfo', [MailinfoController::class, 'update'])->name('admin.update_mailinfo');
+
+    Route::get('/announcement_category', [AnnouncementCategoryController::class, 'index'])->name('admin.announcementcategory');
+    Route::get('/announcement', [AnnouncementController::class, 'index'])->name('admin.announcement');
 });

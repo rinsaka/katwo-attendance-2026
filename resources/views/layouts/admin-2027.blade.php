@@ -55,6 +55,11 @@
                                 活動予定を新規登録
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('admin.announcement') }}">
+                                お知らせ一覧
+                            </a>
+                        </li>
                     </ul>
                     <ul class="navbar-nav mb-2 mb-lg-0">
                         <!-- テーマ切替ドロップダウン（右寄せの左側） -->
@@ -98,6 +103,11 @@
                             {{ Auth::user()->name }}
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a href="{{route('admin.announcementcategory') }}" class="dropdown-item">
+                                    お知らせのカテゴリ
+                                </a>
+                            </li>
                             <li>
                                 <a href="{{route('admin.userpasswd') }}" class="dropdown-item">
                                     団員パスワードの変更

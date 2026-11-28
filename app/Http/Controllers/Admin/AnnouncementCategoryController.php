@@ -7,5 +7,8 @@ use Illuminate\Http\Request;
 
 class AnnouncementCategoryController extends Controller
 {
-    //
+    public function index()
+    {
+        dd('Admin AnnouncementCategoryController');
+    }
 }
