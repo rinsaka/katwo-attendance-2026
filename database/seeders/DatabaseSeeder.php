@@ -32,5 +32,6 @@ class DatabaseSeeder extends Seeder
         $this->call(MenusTableSeeder::class);
         $this->call(MailinfosTableSeeder::class);
         $this->call(AnnouncementCategoriesTableSeeder::class);
+        $this->call(AnnouncementsTableSeeder::class);
     }
 }
