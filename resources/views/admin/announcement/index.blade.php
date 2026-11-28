@@ -18,9 +18,9 @@
                     <div class="card-body">
                         <ul class="list-group">
                             @foreach ($category->announcements as $announcement)
-                                <li class="list-group-item list-group-item-action">
+                                <a href="{{ route('admin.announcement_edit', [$announcement->id]) }}" class="list-group-item list-group-item-action">
                                     {{ $announcement->announcement }}
-                                </li>
+                                <a>
                             @endforeach
                         </ul>
                     </li>

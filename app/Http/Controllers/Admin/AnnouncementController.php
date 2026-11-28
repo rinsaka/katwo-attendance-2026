@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 use App\Models\Announcement;
 use App\Models\AnnouncementCategory;
+use Carbon\Carbon;
 
 class AnnouncementController extends Controller
 {
@@ -21,5 +22,62 @@ class AnnouncementController extends Controller
         // dd($categories);
         return view('admin.announcement.index')
             ->with('categories', $categories);
+    }
+
+    public function edit($an_id)
+    {
+        $announcement = Announcement::where('id', '=', $an_id)->first();
+        if(!$announcement) {
+            return redirect('/admin/announcement')->with('error', "お知らせがありません");
+        }
+        $categories = AnnouncementCategory::orderBy('sort_order')->get();
+        return view('admin.announcement.edit')
+            ->with('categories', $categories)
+            ->with('announcement', $announcement);
+    }
+
+    public function update(Request $request)
+    {
+        $request->validate([
+            'category_id' => ['required', 'exists:announcement_categories,id'],
+            'announcement' => ['required', 'max:300'],
+            'url' => ['nullable', 'url'],
+        ]);
+
+        $request->validate([
+            'starts_at' => ['nullable', 'date'],
+            'ends_at' => [
+                'nullable',
+                'date',
+                'after_or_equal:starts_at',
+            ],
+        ], [
+            'ends_at.after_or_equal' => '公開終了日は公開開始日以降の日付を指定してください。',
+        ]);
+
+        $announcement = Announcement::where('id', '=', $request->an_id)->first();
+        if (!$announcement) {
+            return redirect('/admin/announcement/')->with('error', "お知らせがありません");
+        }
+
+        $announcement->announcement_category_id = $request->category_id;
+        $announcement->announcement = $request->announcement;
+        $announcement->url = $request->url;
+
+        if ($request->starts_at) {
+            $announcement->starts_at = Carbon::parse($request->starts_at)->startOfDay();
+        } else {
+            $announcement->starts_at = null;
+        }
+
+        if ($request->ends_at) {
+            $announcement->ends_at = Carbon::parse($request->ends_at)->endOfDay();
+        } else {
+            $announcement->ends_at = null;
+        }
+        $announcement->save();
+
+        return redirect('/admin/announcement/')
+            ->with('success', "お知らせを更新しました");
     }
 }

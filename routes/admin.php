@@ -65,5 +65,9 @@ Route::middleware('auth:admin')->prefix('admin')->group(function () {
     Route::patch('/mailinfo', [MailinfoController::class, 'update'])->name('admin.update_mailinfo');
 
     Route::get('/announcement_category', [AnnouncementCategoryController::class, 'index'])->name('admin.announcementcategory');
+
     Route::get('/announcement', [AnnouncementController::class, 'index'])->name('admin.announcement');
+    Route::get('/announcement/{an_id}/edit', [AnnouncementController::class, 'edit'])->name('admin.announcement_edit');
+    Route::patch('/announcement', [AnnouncementController::class, 'update'])->name('admin.announcement_update');
+
 });
