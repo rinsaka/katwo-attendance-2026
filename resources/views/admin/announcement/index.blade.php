@@ -1,0 +1,34 @@
+@extends('layouts.admin-2027')
+
+@section('content')
+<main class="container-md">
+    @include('layouts.flash')
+
+    <div class="card my-3 border-0 shadow-lg">
+        <div class="card-header bg-primary text-white h5 mb-0">
+            お知らせ一覧（管理者モード）
+        </div>
+
+        <div class="card-body">
+            @foreach ($categories as $category)
+                <div class="card my-3 border-0 shadow-lg">
+                    <div class="card-header bg-secondary text-white h5 mb-0">
+                        {{ $category->name }}
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            @foreach ($category->announcements as $announcement)
+                                <li class="list-group-item list-group-item-action">
+                                    {{ $announcement->announcement }}
+                                </li>
+                            @endforeach
+                        </ul>
+                    </li>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</main>
+
+@endsection
