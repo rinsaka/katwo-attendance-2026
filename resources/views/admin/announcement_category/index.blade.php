@@ -14,7 +14,10 @@
             <ul class="list-group mb-4">
                 @forelse ($categories as $category)
                     <a href="" class="list-group-item list-group-item-action">
-                        {{ $category->name }} &nbsp; {{ $category->sort_order }}
+                        {{ $category->name }} &nbsp;
+                        <span class="small text-secondary">
+                            ソート順序 {{ $category->sort_order }}
+                        </span>
                     </a>
                 @empty
                     <li class="list-group-item list-group-item-warning">お知らせカテゴリがまだ登録されていません</li>
