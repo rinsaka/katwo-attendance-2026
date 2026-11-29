@@ -287,6 +287,21 @@
         </div>
     @endforelse
 
+    <div class="card text-bg-success text-body-success mb-3 shadow-lg">
+        <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex flex-wrap align-items-baseline gap-3">
+                <h3 class="h5 mb-0">お知らせ</h3>
+            </div>
+        </div>
+
+        <div class="card-body">
+            お知らせ<br>
+            お知らせ<br>
+            お知らせ<br>
+            お知らせ<br>
+        </div>
+    </div>
+
     <div class="card my-3 shadow-lg">
         <div class="card-body">
 
