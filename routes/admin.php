@@ -71,5 +71,7 @@ Route::middleware('auth:admin')->prefix('admin')->group(function () {
     Route::get('/announcement/{an_id}/edit', [AnnouncementController::class, 'edit'])->name('admin.announcement_edit');
     Route::post('/announcement', [AnnouncementController::class, 'store'])->name('admin.announcement_store');
     Route::patch('/announcement', [AnnouncementController::class, 'update'])->name('admin.announcement_update');
+    Route::post('/announcement/confirm_delete', [AnnouncementController::class, 'confirm_delete'])->name('admin.confirm_announcement_delete');
+    Route::delete('/announcement', [AnnouncementController::class, 'destroy'])->name('admin.announcement_destroy');
 
 });

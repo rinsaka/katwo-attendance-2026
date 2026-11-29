@@ -105,11 +105,25 @@
                         お知らせを更新
                     </button>
                 </div>
-                <!-- テキストリンク（中央寄せ） -->
+
+            </form>
+
+            <!-- 削除 -->
+            <form action="{{ route('admin.confirm_announcement_delete') }}" method="post">
+                {{ csrf_field() }}
+                <input type="hidden" name="an_id" value="{{ $announcement->id }}">
+
+                <div class="d-grid d-sm-flex justify-content-sm-start gap-2 mt-5">
+                    <button type="submit" class="btn btn-danger btn-sm">
+                    お知らせを削除する
+                    </button>
+                </div>
+            </form>
+
+            <!-- テキストリンク（中央寄せ） -->
                 <p class="text-center mt-2 mb-0">
                     <a href="{{ route('admin.announcement') }}">戻る</a>
                 </p>
-            </form>
         </div>
     </div>
 </main>

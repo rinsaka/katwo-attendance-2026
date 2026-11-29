@@ -126,4 +126,26 @@ class AnnouncementController extends Controller
         return redirect('/admin/announcement/')
             ->with('success', "お知らせを更新しました");
     }
+
+    public function confirm_delete(Request $request)
+    {
+        $announcement = Announcement::where('id', '=', $request->an_id)->first();
+        if (!$announcement) {
+            return redirect('/admin/announcement/')->with('error', "お知らせがありません");
+        }
+        return view('admin.announcement.delete')
+                    ->with('announcement', $announcement);
+    }
+
+    public function destroy(Request $request)
+    {
+
+        $announcement = Announcement::where('id', '=', $request->an_id)->first();
+        if (!$announcement) {
+            return redirect('/admin/announcement/')->with('error', "お知らせがありません");
+        }
+        $announcement->delete();
+        return redirect('/admin/announcement/')->with('success', "お知らせを削除しました");
+        // dd($request, $announcement);
+    }
 }
