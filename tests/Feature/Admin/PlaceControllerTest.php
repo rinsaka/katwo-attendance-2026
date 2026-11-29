@@ -58,7 +58,7 @@ class PlaceControllerTest extends TestCase
         $response = $this->actingAs($admin, 'admin')
                         ->get('/admin/place/create')
                         ->assertSee('活動施設名')
-                        ->assertSee('新規登録')
+                        ->assertSee('活動施設を登録する')
                         ->assertSee('デフォルト')
                         ->assertSee('管理者');
         //
