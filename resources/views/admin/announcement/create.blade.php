@@ -31,6 +31,7 @@
                         ""
                     @endif
                         class="form-control"
+                        placeholder="お知らせ内容を入力してください。（最大300文字）"
                     required
                     >
                     @if ($errors->has('announcement'))
