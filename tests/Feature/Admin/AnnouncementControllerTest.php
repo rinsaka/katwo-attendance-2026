@@ -132,22 +132,105 @@ class AnnouncementControllerTest extends TestCase
                         ->get('/admin/announcement/99a/edit')
                         ->assertRedirect('/admin/announcement');
         //
+        // --- update --------------------------
+        //
+        $response = $this->actingAs($admin, 'admin')
+                        ->json('PATCH', '/admin/announcement', [
+                            'an_id' => $announcement_ids[1]->id,
+                            'category_id' => '3',
+                            'announcement' => '演奏会のお知らせ',
+                            'url' => null,
+                            'starts_at' => null,
+                            'ends_at' => null,
+                        ]);
+        $response->assertStatus(302);
+        $response->assertRedirect('/admin/announcement');
+        $response->assertSessionHas(
+            'success',
+            'お知らせを更新しました'
+        );
+        //
+        //
+        $response = $this->actingAs($admin, 'admin')
+                        ->json('PATCH', '/admin/announcement', [
+                            'an_id' => '99a',
+                            'category_id' => '3',
+                            'announcement' => '演奏会のお知らせ',
+                            'url' => null,
+                            'starts_at' => null,
+                            'ends_at' => null,
+                        ]);
+        $response->assertStatus(302);
+        $response->assertRedirect('/admin/announcement');
+        $response->assertSessionHas(
+            'error',
+            'お知らせがありません'
+        );
+        //
+        //
+        $response = $this->actingAs($admin, 'admin')
+                        ->json('PATCH', '/admin/announcement', [
+                            'an_id' => $announcement_ids[1]->id,
+                            'category_id' => '3',
+                            'announcement' => '演奏会のお知らせ',
+                            'url' => 'https://rinsaka.com/',
+                            'starts_at' => '2026-11-28',
+                            'ends_at' => '2026-12-31',
+                        ]);
+        $response->assertStatus(302);
+        $response->assertRedirect('/admin/announcement');
+        $response->assertSessionHas(
+            'success',
+            'お知らせを更新しました'
+        );
+        //
+        //
+        // --- delete --------------------------
+        //
+        //
+        $response = $this->actingAs($admin, 'admin')
+                        ->json('POST', '/admin/announcement/confirm_delete', [
+                            'an_id' => '99a',
+                        ]);
+        $response->assertStatus(302);
+        $response->assertRedirect('/admin/announcement');
+        $response->assertSessionHas(
+            'error',
+            'お知らせがありません'
+        );
         //
         //
         //
+        $response = $this->actingAs($admin, 'admin')
+                        ->json('POST', '/admin/announcement/confirm_delete', [
+                            'an_id' => '2',
+                        ]);
+        $response->assertSee('このお知らせを削除しますか？削除すると元に戻せません。');
+        //
+        // --- destroy --------------------------
         //
         //
+        $response = $this->actingAs($admin, 'admin')
+                        ->json('DELETE', '/admin/announcement', [
+                            'an_id' => '99a',
+                        ]);
+        $response->assertStatus(302);
+        $response->assertRedirect('/admin/announcement');
+        $response->assertSessionHas(
+            'error',
+            'お知らせがありません'
+        );
         //
         //
-        //
-        //
-        //
-        //
-        //
-        //
-        //
-        //
-        //
-
+        $response = $this->actingAs($admin, 'admin')
+                        ->json('DELETE', '/admin/announcement', [
+                            'an_id' => '2',
+                        ]);
+        $response->assertStatus(302);
+        $response->assertRedirect('/admin/announcement');
+        $response->assertSessionHas(
+            'success',
+            'お知らせを削除しました'
+        );
     }
 }
