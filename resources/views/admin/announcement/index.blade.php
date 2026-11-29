@@ -35,7 +35,7 @@
                                         <span class="badge bg-warning">更新</span>
                                     @endif
                                     {{ $announcement->announcement }} 【{{ $announcement->status }}】
-                                <a>
+                                </a>
                             @endforeach
                         </ul>
                     </li>

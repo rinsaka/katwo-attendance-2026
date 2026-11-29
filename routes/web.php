@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\User\DashboardController;
 use App\Http\Controllers\User\MenuController;
+use App\Http\Controllers\User\AnnouncementController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -37,7 +38,7 @@ Route::middleware('auth', 'verified')->group(function () {
     Route::patch('/menu', [MenuController::class, 'update'])->name('menu_update');
     Route::post('/menu', [MenuController::class, 'store'])->name('menu_store');
 
-    Route::get('/announcement', [DashboardController::class, 'index'])->name('announcement');
+    Route::get('/announcement', [AnnouncementController::class, 'index'])->name('announcement');
 
 });
 
