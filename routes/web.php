@@ -37,6 +37,8 @@ Route::middleware('auth', 'verified')->group(function () {
     Route::patch('/menu', [MenuController::class, 'update'])->name('menu_update');
     Route::post('/menu', [MenuController::class, 'store'])->name('menu_store');
 
+    Route::get('/announcement', [DashboardController::class, 'index'])->name('announcement');
+
 });
 
 /*
