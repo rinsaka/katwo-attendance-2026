@@ -34,4 +34,48 @@ class Announcement extends Model
             && $this->updated_at
                 ->gt(now()->subMinutes(config('const.NEW_THRESHOLD')));
     }
+
+    /*
+     * 公開中だけを取得
+     */
+    public function scopePublished($query)
+    {
+        return $query
+            ->where(function ($query) {
+                $query->whereNull('starts_at')
+                        ->orWhere('starts_at', '<=', now());
+            })
+            ->where(function ($query) {
+                $query->whereNull('ends_at')
+                        ->orWhere('ends_at', '>=', now());
+            });
+    }
+
+    /*
+     * 公開終了だけを取得
+     */
+    public function scopeClosed($query)
+    {
+        return $query->where('ends_at', '<', now());
+    }
+
+    /*
+     * 未公開だけを取得
+     */
+    public function scopePreparing($query)
+    {
+        return $query->where('starts_at', '>', now());
+    }
+
+    /*
+     * 公開終了していないもの
+     */
+    public function scopeNotClosed($query)
+    {
+        return $query
+            ->where(function ($query) {
+                $query->whereNull('ends_at')
+                    ->orWhere('ends_at', '>=', now());
+            });
+    }
 }

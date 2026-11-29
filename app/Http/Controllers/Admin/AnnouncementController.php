@@ -13,7 +13,9 @@ class AnnouncementController extends Controller
 {
     public function index()
     {
-        $categories = AnnouncementCategory::orderBy('sort_order')->get();
+        $categories = AnnouncementCategory::with('notClosedAnnouncements')
+                            ->orderBy('sort_order')
+                            ->get();
         return view('admin.announcement.index')
             ->with('categories', $categories);
     }

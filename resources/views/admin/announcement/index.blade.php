@@ -25,7 +25,7 @@
                     </div>
                     <div class="card-body">
                         <ul class="list-group">
-                            @foreach ($category->announcements as $announcement)
+                            @foreach ($category->notClosedAnnouncements as $announcement)
 
                                 <a href="{{ route('admin.announcement_edit', [$announcement->id]) }}" class="list-group-item list-group-item-action">
                                     @if ($announcement->isNew())

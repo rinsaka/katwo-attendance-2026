@@ -11,4 +11,40 @@ class AnnouncementCategory extends Model
     {
         return $this->hasMany('App\Models\Announcement');
     }
+
+    /*
+     * 公開中だけを取得
+     */
+    public function publishedAnnouncements()
+    {
+        return $this->hasMany(Announcement::class)
+            ->published();
+    }
+
+    /*
+     * 公開終了だけを取得
+     */
+    public function closedAnnouncements()
+    {
+        return $this->hasMany(Announcement::class)
+            ->closed();
+    }
+
+    /*
+     * 未公開だけを取得
+     */
+    public function preparingAnnouncements()
+    {
+        return $this->hasMany(Announcement::class)
+            ->preparing();
+    }
+
+    /*
+     * 公開終了していないもの
+     */
+    public function notClosedAnnouncements()
+    {
+        return $this->hasMany(Announcement::class)
+            ->notClosed();
+    }
 }
