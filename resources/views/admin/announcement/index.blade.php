@@ -19,7 +19,7 @@
                         <ul class="list-group">
                             @foreach ($category->announcements as $announcement)
                                 <a href="{{ route('admin.announcement_edit', [$announcement->id]) }}" class="list-group-item list-group-item-action">
-                                    {{ $announcement->announcement }}
+                                    {{ $announcement->announcement }} 【{{ $announcement->status }}】
                                 <a>
                             @endforeach
                         </ul>
