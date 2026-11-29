@@ -12,10 +12,16 @@
         </div>
 
         <div class="card-body">
+            <!-- テキストリンク（中央寄せ） -->
+            <p class="text-center mt-2 mb-0">
+                <a href="{{ route('admin.act_create') }}">
+                    活動予定を新規に登録する
+                </a>
+            </p>
 
-            <ul class="list-group mb-4">
+            <ul class="list-group mt-4 mb-4">
                 @forelse ($activities as $activity)
-                    <a href="{{ route('admin.edit', [$activity->id]) }}"
+                    <a href="{{ route('admin.act_edit', [$activity->id]) }}"
                         @if ($activity->meeting == 1)
                             class="list-group-item list-group-item-action list-group-item-primary"
                         @else
@@ -39,6 +45,15 @@
                     <li class="list-group-item list-group-item-warning">活動予定がまだ登録されていません</li>
                 @endforelse
             </ul>
+
+
+            <!-- テキストリンク（中央寄せ） -->
+            <p class="text-center mt-2 mb-0">
+                <a href="{{ route('admin.act_create') }}">
+                    活動予定を新規に登録する
+                </a>
+            </p>
+
         </div>
 
     </div>

@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\TimeController;
 use App\Http\Controllers\Admin\PasswordController;
 use App\Http\Controllers\Admin\MailinfoController;
 use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\AnnouncementCategoryController;
+use App\Http\Controllers\Admin\AnnouncementController;
 
 // // Admin 認証不要
 // Route::group(['prefix' => 'admin'], function() {
@@ -26,7 +28,7 @@ Route::post('/admin/logout', [LoginController::class, 'destroy'])
 Route::middleware('auth:admin')->prefix('admin')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
     Route::get('/activity/create', [DashboardController::class, 'create'])->name('admin.act_create');
-    Route::get('/activity/{aid}', [DashboardController::class, 'edit'])->name('admin.edit');
+    Route::get('/activity/{aid}', [DashboardController::class, 'edit'])->name('admin.act_edit');
     Route::patch('/activity', [DashboardController::class, 'update'])->name('admin_act_update');
     Route::post('/activity', [DashboardController::class, 'store'])->name('admin.act_store');
     Route::delete('/activity/{id}', [DashboardController::class, 'destory'])->name('admin.act_destory');
@@ -61,4 +63,15 @@ Route::middleware('auth:admin')->prefix('admin')->group(function () {
 
     Route::get('/mailinfo', [MailinfoController::class, 'edit'])->name('admin.mailinfo_edit');
     Route::patch('/mailinfo', [MailinfoController::class, 'update'])->name('admin.update_mailinfo');
+
+    Route::get('/announcement_category', [AnnouncementCategoryController::class, 'index'])->name('admin.announcementcategory');
+
+    Route::get('/announcement', [AnnouncementController::class, 'index'])->name('admin.announcement');
+    Route::get('/announcement/create', [AnnouncementController::class, 'create'])->name('admin.announcement_create');
+    Route::get('/announcement/{an_id}/edit', [AnnouncementController::class, 'edit'])->name('admin.announcement_edit');
+    Route::post('/announcement', [AnnouncementController::class, 'store'])->name('admin.announcement_store');
+    Route::patch('/announcement', [AnnouncementController::class, 'update'])->name('admin.announcement_update');
+    Route::post('/announcement/confirm_delete', [AnnouncementController::class, 'confirm_delete'])->name('admin.confirm_announcement_delete');
+    Route::delete('/announcement', [AnnouncementController::class, 'destroy'])->name('admin.announcement_destroy');
+
 });

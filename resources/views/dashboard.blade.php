@@ -287,6 +287,54 @@
         </div>
     @endforelse
 
+    <div class="card text-bg-success text-body-success mb-3 shadow-lg">
+        <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex flex-wrap align-items-baseline gap-3">
+                <h3 class="h5 mb-0">お知らせ</h3>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <ul class="list-group">
+                @foreach ($categories as $category)
+                    @foreach ($category->publishedAnnouncements as $announcement)
+                        @if ($announcement->url)
+                            <a href="{{ $announcement->url }}" class="list-group-item list-group-item-action" target="_blank">
+                                <span class="badge {{ $category->badge_class }}">
+                                    {{ $category->name }}
+                                </span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-link" viewBox="0 0 16 16">
+                                    <path d="M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-4H9q-.13 0-.25.031A2 2 0 0 1 7 10.5H4a2 2 0 1 1 0-4h1.535c.218-.376.495-.714.82-1z"/>
+                                    <path d="M9 5.5a3 3 0 0 0-2.83 4h1.098A2 2 0 0 1 9 6.5h3a2 2 0 1 1 0 4h-1.535a4 4 0 0 1-.82 1H12a3 3 0 1 0 0-6z"/>
+                                </svg>
+                                @if ($announcement->isNew())
+                                    <span class="badge bg-primary">新規</span>
+                                @endif
+                                @if ($announcement->isUpdated())
+                                    <span class="badge bg-warning">更新</span>
+                                @endif
+                                {{ $announcement->announcement }}
+                            </a>
+                        @else
+                            <li class="list-group-item">
+                                <span class="badge {{ $category->badge_class }}">
+                                    {{ $category->name }}
+                                </span>
+                                @if ($announcement->isNew())
+                                    <span class="badge bg-primary">新規</span>
+                                @endif
+                                @if ($announcement->isUpdated())
+                                    <span class="badge bg-warning">更新</span>
+                                @endif
+                                {{ $announcement->announcement }}
+                            </li>
+                        @endif
+                    @endforeach
+                @endforeach
+            </ul>
+        </div>
+    </div>
+
     <div class="card my-3 shadow-lg">
         <div class="card-body">
 

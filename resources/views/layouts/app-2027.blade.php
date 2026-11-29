@@ -44,6 +44,16 @@
                     </ul>
                 @else
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('dashboard*', 'show') ? 'active' : '' }}" href="{{ route('dashboard') }}">
+                                活動予定
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('announcement*') ? 'active' : '' }}" href="{{ route('announcement') }}">
+                                お知らせ
+                            </a>
+                        </li>
                     </ul>
                     <ul class="navbar-nav mb-2 mb-lg-0">
                         <!-- テーマ切替ドロップダウン（右寄せの左側） -->
