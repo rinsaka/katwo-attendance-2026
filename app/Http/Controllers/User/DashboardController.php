@@ -10,6 +10,7 @@ use App\Models\Activity;
 use App\Models\Part;
 use App\Models\Attendance;
 use App\Models\Mailinfo;
+use App\Models\AnnouncementCategory;
 
 class DashboardController extends Controller
 {
@@ -73,9 +74,14 @@ class DashboardController extends Controller
                 }
             }
         }
+        // お知らせ
+        $categories = AnnouncementCategory::with('publishedAnnouncements')
+                        ->orderBy('sort_order')
+                        ->get();
 
         return view('dashboard')
                 ->with('activities', $activities)
+                ->with('categories', $categories)
                 ->with('prev_year', $prev_year)
                 ->with('prev_month', $prev_month)
                 ->with('next_year', $next_year)
@@ -160,8 +166,14 @@ class DashboardController extends Controller
             }
         }
 
+        // お知らせ
+        $categories = AnnouncementCategory::with('publishedAnnouncements')
+                        ->orderBy('sort_order')
+                        ->get();
+
         return view('dashboard')
                 ->with('activities', $activities)
+                ->with('categories', $categories)
                 ->with('prev_year', $prev_year)
                 ->with('prev_month', $prev_month)
                 ->with('next_year', $next_year)

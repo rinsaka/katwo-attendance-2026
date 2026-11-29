@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->unsignedInteger('sort_order')->default(0);
+            $table->string('badge_class')->default('bg-secondary');
             $table->timestamps();
         });
     }
