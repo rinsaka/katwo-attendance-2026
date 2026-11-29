@@ -13,13 +13,7 @@ class AnnouncementController extends Controller
 {
     public function index()
     {
-        // $announcements = Announcement::get();
-        // dd($announcements);
         $categories = AnnouncementCategory::orderBy('sort_order')->get();
-        // foreach($categories as $category) {
-        //     dd($categories, $category->announcements);
-        // }
-        // dd($categories);
         return view('admin.announcement.index')
             ->with('categories', $categories);
     }
