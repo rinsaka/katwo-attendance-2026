@@ -67,7 +67,9 @@ Route::middleware('auth:admin')->prefix('admin')->group(function () {
     Route::get('/announcement_category', [AnnouncementCategoryController::class, 'index'])->name('admin.announcementcategory');
 
     Route::get('/announcement', [AnnouncementController::class, 'index'])->name('admin.announcement');
+    Route::get('/announcement/create', [AnnouncementController::class, 'create'])->name('admin.announcement_create');
     Route::get('/announcement/{an_id}/edit', [AnnouncementController::class, 'edit'])->name('admin.announcement_edit');
+    Route::post('/announcement', [AnnouncementController::class, 'store'])->name('admin.announcement_store');
     Route::patch('/announcement', [AnnouncementController::class, 'update'])->name('admin.announcement_update');
 
 });

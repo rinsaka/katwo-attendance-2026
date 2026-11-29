@@ -24,6 +24,44 @@ class AnnouncementController extends Controller
             ->with('categories', $categories);
     }
 
+    public function create()
+    {
+        $categories = AnnouncementCategory::orderBy('sort_order')->get();
+        return view('admin.announcement.create')
+            ->with('categories', $categories);
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'category_id' => ['required', 'exists:announcement_categories,id'],
+            'announcement' => ['required', 'max:300'],
+            'url' => ['nullable', 'url'],
+        ]);
+
+        $request->validate([
+            'starts_at' => ['nullable', 'date'],
+            'ends_at' => [
+                'nullable',
+                'date',
+                'after_or_equal:starts_at',
+            ],
+        ], [
+            'ends_at.after_or_equal' => '公開終了日は公開開始日以降の日付を指定してください。',
+        ]);
+
+        $announcement = new Announcement();
+        $announcement->announcement_category_id = $request->category_id;
+        $announcement->announcement = $request->announcement;
+        $announcement->url = $request->url;
+        $announcement->starts_at = $request->starts_at;
+        $announcement->ends_at = $request->ends_at;
+        $announcement->save();
+
+        return redirect('/admin/announcement/')
+            ->with('success', "お知らせを追加しました");
+    }
+
     public function edit($an_id)
     {
         $announcement = Announcement::where('id', '=', $an_id)->first();

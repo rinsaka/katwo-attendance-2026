@@ -51,11 +51,6 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.act_create') }}">
-                                活動予定を新規登録
-                            </a>
-                        </li>
-                        <li class="nav-item">
                             <a class="nav-link" href="{{ route('admin.announcement') }}">
                                 お知らせ一覧
                             </a>
@@ -140,35 +135,23 @@
 
 <footer class="text-bg-secondary text-body-secondary p-4 mt-auto">
     @if (Auth::guard('admin')->user())
-    <div class="">
-        <a href="{{ route('admin.dashboard') }}" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">
-            活動一覧
-        </a>
-    </div>
+        <div class="text-end">
+            <a href="{{ route('admin.mailinfo_edit') }}" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">
+                メールフッタを編集
+            </a>
+        </div>
 
-    <div class="">
-        <a href="{{ route('admin.act_create') }}" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">
-            活動予定を新規登録
-        </a>
-    </div>
+        <div class="text-end">
+            <a href="{{ route('admin.place') }}" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">
+                活動施設の一覧表示
+            </a>
+        </div>
 
-    <div class="text-end">
-        <a href="{{ route('admin.mailinfo_edit') }}" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">
-            メールフッタを編集
-        </a>
-    </div>
-
-    <div class="text-end">
-        <a href="{{ route('admin.place') }}" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">
-            活動施設の一覧表示
-        </a>
-    </div>
-
-    <div class="text-end">
-        <a href="{{ route('admin.time') }}" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">
-            活動時間の一覧表示
-        </a>
-    </div>
+        <div class="text-end">
+            <a href="{{ route('admin.time') }}" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">
+                活動時間の一覧表示
+            </a>
+        </div>
     @endif
     <div>
         <a href="https://kat-wind.com/" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">

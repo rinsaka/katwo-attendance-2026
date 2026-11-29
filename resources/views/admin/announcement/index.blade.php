@@ -10,6 +10,14 @@
         </div>
 
         <div class="card-body">
+
+            <!-- テキストリンク（中央寄せ） -->
+            <p class="text-center mt-2 mb-0">
+                <a href="{{ route('admin.announcement_create') }}">
+                    お知らせを新規に登録する
+                </a>
+            </p>
+
             @foreach ($categories as $category)
                 <div class="card my-3 border-0 shadow-lg">
                     <div class="card-header bg-secondary text-white h5 mb-0">
@@ -35,6 +43,14 @@
                     </div>
                 </div>
             @endforeach
+
+            <!-- テキストリンク（中央寄せ） -->
+            <p class="text-center mt-2 mb-0">
+                <a href="{{ route('admin.announcement_create') }}">
+                    お知らせを新規に登録する
+                </a>
+            </p>
+
         </div>
     </div>
 </main>
