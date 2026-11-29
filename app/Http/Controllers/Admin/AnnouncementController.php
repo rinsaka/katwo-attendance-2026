@@ -11,13 +11,25 @@ use Carbon\Carbon;
 
 class AnnouncementController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $categories = AnnouncementCategory::with('notClosedAnnouncements')
-                            ->orderBy('sort_order')
-                            ->get();
+        $status = $request->input('status', 'not_closed');
+
+        $relation = match ($status) {
+            'published'  => 'publishedAnnouncements',
+            'preparing'  => 'preparingAnnouncements',
+            'closed'     => 'closedAnnouncements',
+            default      => 'notClosedAnnouncements',
+        };
+
+        $categories = AnnouncementCategory::with($relation)
+            ->orderBy('sort_order')
+            ->get();
+
         return view('admin.announcement.index')
-            ->with('categories', $categories);
+            ->with('categories', $categories)
+            ->with('status', $status)
+            ->with('relation', $relation);
     }
 
     public function create()
