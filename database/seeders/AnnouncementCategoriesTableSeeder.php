@@ -40,8 +40,8 @@ class AnnouncementCategoriesTableSeeder extends Seeder
         DB::table('announcement_categories')->insert([
             'name' => 'その他',
             'sort_order' => 90,
-            'created_at' => '2026-11-28 17:47:04',
-            'updated_at' => '2026-11-28 17:47:04',
+            'created_at' => '2026-11-28 17:47:01',
+            'updated_at' => '2026-11-28 17:47:01',
         ]);
     }
 }
