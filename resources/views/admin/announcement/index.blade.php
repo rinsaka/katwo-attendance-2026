@@ -18,7 +18,15 @@
                     <div class="card-body">
                         <ul class="list-group">
                             @foreach ($category->announcements as $announcement)
+
                                 <a href="{{ route('admin.announcement_edit', [$announcement->id]) }}" class="list-group-item list-group-item-action">
+                                    @if ($announcement->isNew())
+                                        <span class="badge bg-primary">新規</span>
+                                    @endif
+
+                                    @if ($announcement->isUpdated())
+                                        <span class="badge bg-warning">更新</span>
+                                    @endif
                                     {{ $announcement->announcement }} 【{{ $announcement->status }}】
                                 <a>
                             @endforeach
