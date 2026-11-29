@@ -28,7 +28,7 @@ Route::post('/admin/logout', [LoginController::class, 'destroy'])
 Route::middleware('auth:admin')->prefix('admin')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
     Route::get('/activity/create', [DashboardController::class, 'create'])->name('admin.act_create');
-    Route::get('/activity/{aid}', [DashboardController::class, 'edit'])->name('admin.edit');
+    Route::get('/activity/{aid}', [DashboardController::class, 'edit'])->name('admin.act_edit');
     Route::patch('/activity', [DashboardController::class, 'update'])->name('admin_act_update');
     Route::post('/activity', [DashboardController::class, 'store'])->name('admin.act_store');
     Route::delete('/activity/{id}', [DashboardController::class, 'destory'])->name('admin.act_destory');

@@ -21,7 +21,7 @@
 
             <ul class="list-group mt-4 mb-4">
                 @forelse ($activities as $activity)
-                    <a href="{{ route('admin.edit', [$activity->id]) }}"
+                    <a href="{{ route('admin.act_edit', [$activity->id]) }}"
                         @if ($activity->meeting == 1)
                             class="list-group-item list-group-item-action list-group-item-primary"
                         @else

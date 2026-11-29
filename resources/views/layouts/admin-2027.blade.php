@@ -46,15 +46,44 @@
                 @else
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.dashboard') }}">
+                            <a class="nav-link {{ request()->routeIs('admin.dashboard*', 'admin.act*') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
                                 活動予定一覧
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.announcement') }}">
+                            <a class="nav-link {{ request()->routeIs('admin.announcement*') ? 'active' : '' }}" href="{{ route('admin.announcement') }}">
                                 お知らせ一覧
                             </a>
                         </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                設定
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="{{route('admin.announcementcategory') }}" class="dropdown-item">
+                                        お知らせのカテゴリ
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{route('admin.place') }}" class="dropdown-item">
+                                        活動施設の一覧表示
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{route('admin.time') }}" class="dropdown-item">
+                                        活動時間の一覧表示
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{route('admin.mailinfo_edit') }}" class="dropdown-item">
+                                        メールフッタを編集
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+
                     </ul>
                     <ul class="navbar-nav mb-2 mb-lg-0">
                         <!-- テーマ切替ドロップダウン（右寄せの左側） -->
@@ -99,11 +128,6 @@
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li>
-                                <a href="{{route('admin.announcementcategory') }}" class="dropdown-item">
-                                    お知らせのカテゴリ
-                                </a>
-                            </li>
-                            <li>
                                 <a href="{{route('admin.userpasswd') }}" class="dropdown-item">
                                     団員パスワードの変更
                                 </a>
@@ -134,25 +158,6 @@
 @yield('content')
 
 <footer class="text-bg-secondary text-body-secondary p-4 mt-auto">
-    @if (Auth::guard('admin')->user())
-        <div class="text-end">
-            <a href="{{ route('admin.mailinfo_edit') }}" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">
-                メールフッタを編集
-            </a>
-        </div>
-
-        <div class="text-end">
-            <a href="{{ route('admin.place') }}" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">
-                活動施設の一覧表示
-            </a>
-        </div>
-
-        <div class="text-end">
-            <a href="{{ route('admin.time') }}" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">
-                活動時間の一覧表示
-            </a>
-        </div>
-    @endif
     <div>
         <a href="https://kat-wind.com/" class="link-body-emphasis link-underline link-underline-opacity-25 link-underline-opacity-100-hove">
             神戸学園都市吹奏楽団
