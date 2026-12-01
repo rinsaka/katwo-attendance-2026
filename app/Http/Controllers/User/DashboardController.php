@@ -432,21 +432,21 @@ class DashboardController extends Controller
                                             ->orderBy('updated_at')
                                             ->get();
                     // 新規登録と更新情報を設定
-                    foreach ($part->attendances as $attendance) {
-                        // 最終更新からの経過時間を分単位で取得する
-                        $minutes_from_update = (strtotime("now") - strtotime($attendance->updated_at)) / 60;
-                        // 「新規」と「更新」を初期化
-                        $attendance->new = false;
-                        $attendance->update = false;
-                        // 定数で指定された時間より短ければ「新規」または「更新」を設定する
-                        if ($minutes_from_update < \Config::get('const.NEW_THRESHOLD')) {
-                            if ($attendance->created_at == $attendance->updated_at) {
-                                $attendance->new = true;
-                            } else {
-                                $attendance->update = true;
-                            }
-                        }
-                    }
+                    // foreach ($part->attendances as $attendance) {
+                    //     // 最終更新からの経過時間を分単位で取得する
+                    //     $minutes_from_update = (strtotime("now") - strtotime($attendance->updated_at)) / 60;
+                    //     // 「新規」と「更新」を初期化
+                    //     $attendance->new = false;
+                    //     $attendance->update = false;
+                    //     // 定数で指定された時間より短ければ「新規」または「更新」を設定する
+                    //     if ($minutes_from_update < \Config::get('const.NEW_THRESHOLD')) {
+                    //         if ($attendance->created_at == $attendance->updated_at) {
+                    //             $attendance->new = true;
+                    //         } else {
+                    //             $attendance->update = true;
+                    //         }
+                    //     }
+                    // }
 
                     // コメントをトリミング
                     foreach ($part->attendances as $attendance) {
