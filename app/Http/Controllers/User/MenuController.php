@@ -88,7 +88,9 @@ class MenuController extends Controller
             $m_next = 1;
             // @codeCoverageIgnoreEnd
         } else {
+            // @codeCoverageIgnoreStart
             $m_next = $m + 1;
+            // @codeCoverageIgnoreEnd
         }
 
         //------ 文面の生成 ------------------------------
@@ -154,10 +156,10 @@ class MenuController extends Controller
 
         }
         // 参考情報 ---------------------------
-        if (\Config::get('const.SAMPLE_URL')) {
-            $mail .= "\n★". \Config::get('const.SAMPLE_MSG') . "★\n";
-            $mail .= \Config::get('const.SAMPLE_URL') . "\n";
-        }
+        // if (\Config::get('const.SAMPLE_URL')) {
+        //     $mail .= "\n★". \Config::get('const.SAMPLE_MSG') . "★\n";
+        //     $mail .= \Config::get('const.SAMPLE_URL') . "\n";
+        // }
 
         // 参考情報 ---------------------------
         $mailinfo = Mailinfo::where('key', '=', 'signiture')

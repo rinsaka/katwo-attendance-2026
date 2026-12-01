@@ -7,10 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class AnnouncementCategory extends Model
 {
     // One to Many の One 側
-    public function announcements()
-    {
-        return $this->hasMany('App\Models\Announcement');
-    }
+    // public function announcements()  // N+1 問題発生の可能性がある
+    // {
+    //     return $this->hasMany('App\Models\Announcement');
+    // }
 
     /*
      * 公開中だけを取得
