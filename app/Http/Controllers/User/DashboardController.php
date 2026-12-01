@@ -56,23 +56,6 @@ class DashboardController extends Controller
                 // @codeCoverageIgnoreEnd
             }
             $activity->menus = $array;
-
-            // 新規登録と更新情報を設定
-            // if ($activity->menu) {
-            //     // 最終更新からの経過時間を分単位で取得する
-            //     $minutes_from_update = (strtotime("now") - strtotime($activity->menu->updated_at)) / 60;
-            //     // 「新規」と「更新」を初期化
-            //     $activity->menu->new = false;
-            //     $activity->menu->update = false;
-            //     // 定数で指定された時間より短ければ「新規」または「更新」を設定する
-            //     if ($minutes_from_update < \Config::get('const.NEW_THRESHOLD')) {
-            //         if ($activity->menu->created_at == $activity->menu->updated_at) {
-            //             $activity->menu->new = true;
-            //         } else {
-            //             $activity->menu->update = true;
-            //         }
-            //     }
-            // }
         }
         // お知らせ
         $categories = AnnouncementCategory::with('publishedAnnouncements')
@@ -120,8 +103,6 @@ class DashboardController extends Controller
             $next_year = $year;
             $next_month = $month + 1;
         }
-        // dd($thismonth_head, $thismonth_tail, $prev_year, $prev_month, $next_year, $next_month);
-        // dd($year, $month, $thismonth_head, $thismonth_tail);
 
         $activities = Activity::where('act_at', '>=', $thismonth_head)
                                 ->where('act_at', '<=', $thismonth_tail)
@@ -147,23 +128,6 @@ class DashboardController extends Controller
                 $array = array();
             }
             $activity->menus = $array;
-
-            // 新規登録と更新情報を設定
-            // if ($activity->menu) {
-            //     // 最終更新からの経過時間を分単位で取得する
-            //     $minutes_from_update = (strtotime("now") - strtotime($activity->menu->updated_at)) / 60;
-            //     // 「新規」と「更新」を初期化
-            //     $activity->menu->new = false;
-            //     $activity->menu->update = false;
-            //     // 定数で指定された時間より短ければ「新規」または「更新」を設定する
-            //     if ($minutes_from_update < \Config::get('const.NEW_THRESHOLD')) {
-            //         if ($activity->menu->created_at == $activity->menu->updated_at) {
-            //             $activity->menu->new = true;
-            //         } else {
-            //             $activity->menu->update = true;
-            //         }
-            //     }
-            // }
         }
 
         // お知らせ
@@ -310,21 +274,15 @@ class DashboardController extends Controller
                                     ->orderBy('activities.act_at')
                                     ->orderBy('meeting', 'DESC')
                                     ->get();
-        // if (count($attendances)==0) {
-        //     return redirect('/dashboard/'.$year.'/'.$month)->with('error', "不正なURLです");
-        // }
-
+        //
         foreach ($attendances as $attendance) {
             $attendance->id = $attendance->attendance_id;
         }
-        // dd($attendances);
         $activities = Activity::where('activities.act_at', '>=', $thismonth_head)
                                     ->where('activities.act_at', '<=', $thismonth_tail)
                                     ->get();
         $n_act = count($activities);
         $parts = Part::orderBy('id')->get();
-
-        // dd("edit", $year, $month, $aid, $arg_attendance, $name, $part, $attendances);
 
         return view('edit')
                 ->with('activities', $activities)
@@ -369,14 +327,6 @@ class DashboardController extends Controller
                 $obj_name_comment => ['max:140'],
             ]);
         }
-
-        // dd($request);
-
-        // $this->validate($request, [
-        //   'part' => 'required|min:1',
-        //   'name' => 'required|max:100'  // 入力が必須で，最大100文字
-        // ]);
-        //
 
         foreach ($attendances as $attendance) {
             $obj_name_atten = "atten" . $attendance->id;
@@ -431,22 +381,6 @@ class DashboardController extends Controller
                                             ->orderBy('attendance', 'DESC')
                                             ->orderBy('updated_at')
                                             ->get();
-                    // 新規登録と更新情報を設定
-                    // foreach ($part->attendances as $attendance) {
-                    //     // 最終更新からの経過時間を分単位で取得する
-                    //     $minutes_from_update = (strtotime("now") - strtotime($attendance->updated_at)) / 60;
-                    //     // 「新規」と「更新」を初期化
-                    //     $attendance->new = false;
-                    //     $attendance->update = false;
-                    //     // 定数で指定された時間より短ければ「新規」または「更新」を設定する
-                    //     if ($minutes_from_update < \Config::get('const.NEW_THRESHOLD')) {
-                    //         if ($attendance->created_at == $attendance->updated_at) {
-                    //             $attendance->new = true;
-                    //         } else {
-                    //             $attendance->update = true;
-                    //         }
-                    //     }
-                    // }
 
                     // コメントをトリミング
                     foreach ($part->attendances as $attendance) {
@@ -473,27 +407,7 @@ class DashboardController extends Controller
                                 ->get();
                     $attens[] = $atten;
                 }
-                // 新規登録と更新情報を設定
-                // foreach ($attens as $attendances) {
-                //     foreach($attendances as $attendance) {
-                //         // 最終更新からの経過時間を分単位で取得する
-                //         $minutes_from_update = (strtotime("now") - strtotime($attendance->updated_at)) / 60;
-                //         // 「新規」と「更新」を初期化
-                //         $attendance->new = false;
-                //         $attendance->update = false;
-                //         // 定数で指定された時間より短ければ「新規」または「更新」を設定する
-                //         if ($minutes_from_update < \Config::get('const.NEW_THRESHOLD')) {
-                //             if ($attendance->created_at == $attendance->updated_at) {
-                //                 $attendance->new = true;
-                //             } else {
-                //                 $attendance->update = true;
-                //             }
-                //         }
-                //     }
-
-                // }
                 // コメントをトリミング
-                // dd($attens);
                 foreach ($attens as $attendances) {
                     foreach ($attendances as $attendance){
                         $comment = $attendance->comment ?? '';
@@ -503,11 +417,10 @@ class DashboardController extends Controller
                         }
                     }
                 }
-
                 $act->attens = $attens;
             }
         }
-        // dd($acts);
+
         return $acts;
     }
 
