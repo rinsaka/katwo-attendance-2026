@@ -62,10 +62,10 @@
                         <span class="fw-bold">【一部団員に限定した活動です】<br></span>
                         @if ($activity->menu)
                             @if ($activity->menu->new)
-                                <span class="badge text-bg-primary ms-2">新規</span>
+                                <span class="badge text-bg-primary ms-2">新規○</span>
                             @endif
                             @if ($activity->menu->update)
-                                <span class="badge text-bg-warning ms-1">更新</span>
+                                <span class="badge text-bg-warning ms-1">更新○</span>
                             @endif
                             @foreach ($activity->menus as $menu)
                                 {{ $menu }} <br>
@@ -119,13 +119,13 @@
                                                     </span>
                                                     <span>({{ $attendance->part->s_part }})&nbsp;</span>
                                                     <!-- 新規更新バッジ -->
-                                                    @if ($attendance->new)
+                                                    @if ($attendance->isNew())
                                                         <span class="badge rounded-pill text-bg-primary align-text-top me-2">
                                                             <span class="d-inline d-sm-none" aria-hidden="true">🆕</span>
                                                             <span class="d-none d-sm-inline">新規</span>
                                                         </span>
                                                     @endif
-                                                    @if ($attendance->update)
+                                                    @if ($attendance->isUpdated())
                                                         <span class="badge rounded-pill text-bg-warning text-dark align-text-top me-2">
                                                             <span class="d-inline d-sm-none" aria-hidden="true">✎</span>
                                                             <span class="d-none d-sm-inline">更新</span>
@@ -172,10 +172,10 @@
                     <p class="mb-3" style="font-size: 95%;">
                     @if ($activity->menu)
                         @if ($activity->menu->new)
-                        <span class="badge text-bg-primary ms-2">新規</span>
+                        <span class="badge text-bg-primary ms-2">新規☆</span>
                         @endif
                         @if ($activity->menu->update)
-                        <span class="badge text-bg-warning text-dark ms-1">更新</span>
+                        <span class="badge text-bg-warning text-dark ms-1">更新☆</span>
                         @endif
                         @foreach ($activity->menus as $menu)
                         {{ $menu }} <br>
@@ -240,13 +240,13 @@
                                                         {{ $attendance->name }}
                                                     </span>
                                                     <!-- 新規更新バッジ -->
-                                                    @if ($attendance->new)
+                                                    @if ($attendance->isNew())
                                                         <span class="badge rounded-pill text-bg-primary aign-text-top me-2">
                                                             <span class="d-inline d-sm-none" aria-hidden="true">🆕</span>
                                                             <span class="d-none d-sm-inline">新規</span>
                                                         </span>
                                                     @endif
-                                                    @if ($attendance->update)
+                                                    @if ($attendance->isUpdated())
                                                         <span class="badge rounded-pill text-bg-warning text-dark align-text-top me-2">
                                                             <span class="d-inline d-sm-none" aria-hidden="true">✎</span>
                                                             <span class="d-none d-sm-inline">更新</span>
