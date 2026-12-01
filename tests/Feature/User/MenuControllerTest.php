@@ -10,10 +10,6 @@ use Tests\TestCase;
 
 use App\Models\User;
 use App\Models\Admin;
-// use App\Models\Time;
-// use App\Models\Place;
-// use App\Models\Part;
-// use App\Models\Activity;
 
 use Database\Seeders\UsersTableSeeder;
 use Database\Seeders\AdminsTableSeeder;
