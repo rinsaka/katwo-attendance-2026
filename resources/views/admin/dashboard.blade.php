@@ -28,10 +28,10 @@
                             class="list-group-item list-group-item-action"
                         @endif
                     >
-                        @if ($activity->new)
+                        @if ($activity->isNew())
                             <span class="badge text-bg-primary ms-2">新規</span>
                         @endif
-                        @if ($activity->update)
+                        @if ($activity->isUpdated())
                             <span class="badge text-bg-warning text-dark ms-1">更新</span>
                         @endif
 
