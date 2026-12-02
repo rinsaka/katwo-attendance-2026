@@ -45,15 +45,21 @@ class TimeController extends Controller
             $time->default_jikan = 0;
         }
         $time->save();
-        return redirect()->route('admin.time')
-            ->with('success', "活動時間情報を登録しました");
+        // return redirect()->route('admin.time')
+        //     ->with('success', "活動時間情報を登録しました");
+        return redirect()
+                ->route('admin.time')
+                ->with('success', "活動時間情報を登録しました");
     }
 
     public function edit($tid)
     {
         $time = Time::where('id', '=', $tid)->first();
         if(!$time) {
-            return redirect('/admin/time/')->with('error', "そのような活動時間がありません");
+            // return redirect('/admin/time/')->with('error', "そのような活動時間がありません");
+            return redirect()
+                ->route('admin.time')
+                ->with('error', "そのような活動時間がありません");
         }
         return view('admin.time.edit')
                 ->with('time', $time);
@@ -72,7 +78,10 @@ class TimeController extends Controller
 
         $time = Time::where('id', '=', $request->tid)->first();
         if (!$time) {
-            return redirect('/admin/time/')->with('error', "そのような活動時間がありません");
+            // return redirect('/admin/time/')->with('error', "そのような活動時間がありません");
+            return redirect()
+                ->route('admin.time')
+                ->with('error', "そのような活動時間がありません");
         }
         $time->jikan = $request->jikan;
         if ($time->default_jikan == 0 && isset($request->default_jikan)) {
@@ -86,7 +95,8 @@ class TimeController extends Controller
         }
 
         $time->save();
-        return redirect()->route('admin.time')
+        return redirect()
+            ->route('admin.time')
             ->with('success', "活動時間情報を更新しました");
     }
 
@@ -94,12 +104,18 @@ class TimeController extends Controller
     {
         $time = Time::where('id', '=', $tid)->first();
         if(!$time) {
-            return redirect('/admin/time/')->with('error', "そのような活動時間がありません");
+            // return redirect('/admin/time/')->with('error', "そのような活動時間がありません");
+            return redirect()
+                ->route('admin.time')
+                ->with('error', "そのような活動時間がありません");
         }
         // その時間での登録済活動回数を取得する．
         $cnt = Activity::where('time_id', '=', $tid)->count();
         if ($cnt > 0) {
-            return redirect('/admin/time/'.$tid)->with('error', "この時間での活動が" . $cnt .  "回登録されているので時間情報を削除できません．削除する前にこの時間での活動予定を削除してください．");
+            // return redirect('/admin/time/'.$tid)->with('error', "この時間での活動が" . $cnt .  "回登録されているので時間情報を削除できません．削除する前にこの時間での活動予定を削除してください．");
+            return redirect()
+                ->route('admin.time_edit', [$tid])
+                ->with('error', "この時間での活動が" . $cnt .  "回登録されているので時間情報を削除できません．削除する前にこの時間での活動予定を削除してください．");
         }
         return view('admin.time.delete')
                 ->with('time', $time)
@@ -110,7 +126,10 @@ class TimeController extends Controller
     {
         $time = Time::where('id', '=', $tid)->first();
         if(!$time) {
-            return redirect('/admin/time/')->with('error', "そのような活動時間がありません");
+            // return redirect('/admin/time/')->with('error', "そのような活動時間がありません");
+            return redirect()
+                ->route('admin.time')
+                ->with('error', "そのような活動時間がありません");
         }
         $time->delete();
         // 削除した後，default_jikan がなければ，どれかを default_jikan にする
@@ -120,13 +139,22 @@ class TimeController extends Controller
             if ($default_jikan) {
                 $default_jikan->default_jikan = 1;
                 $default_jikan->save();
-                return redirect('/admin/time/')->with('success', "活動時間情報を削除し，デフォルト活動施設を変更しました");
+                // return redirect('/admin/time/')->with('success', "活動時間情報を削除し，デフォルト活動施設を変更しました");
+                return redirect()
+                    ->route('admin.time')
+                    ->with('success', "活動時間情報を削除し，デフォルト活動施設を変更しました");
             } else {
                 // @codeCoverageIgnoreStart
-                return redirect('/admin/time/')->with('success', "すべての活動時間情報が削除されました");
+                // return redirect('/admin/time/')->with('success', "すべての活動時間情報が削除されました");
+                return redirect()
+                    ->route('admin.time')
+                    ->with('success', "すべての活動時間情報が削除されました");
                 // @codeCoverageIgnoreEnd
             }
         }
-        return redirect('/admin/time/')->with('success', "活動時間情報を削除しました");
+        // return redirect('/admin/time/')->with('success', "活動時間情報を削除しました");
+        return redirect()
+                ->route('admin.time')
+                ->with('success', "活動時間情報を削除しました");
     }
 }

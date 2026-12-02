@@ -34,10 +34,17 @@ class MailinfoController extends Controller
                             ->where('key', '=', $request->key)
                             ->first();
         if (!$mailinfo) {
-            return redirect('/admin/dashboard')->with('error', '不正なパラメータです');
+            // return redirect('/admin/dashboard')->with('error', '不正なパラメータです');
+            return redirect()
+                ->route('admin.dashboard')
+                ->with('error', "不正なパラメータです");
         }
         $mailinfo->mailinfo = $request->mailinfo;
         $mailinfo->save();
-        return redirect('/admin/mailinfo')->with('success', "メールフッタを更新しました");
+        // return redirect('/admin/mailinfo')->with('success', "メールフッタを更新しました");
+        return redirect()
+                ->route('admin.mailinfo_edit')
+                ->with('success', "メールフッタを更新しました");
+
     }
 }

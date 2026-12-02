@@ -66,15 +66,21 @@ class AnnouncementController extends Controller
         $announcement->ends_at = $request->ends_at;
         $announcement->save();
 
-        return redirect('/admin/announcement/')
-            ->with('success', "お知らせを追加しました");
+        // return redirect('/admin/announcement/')
+        //     ->with('success', "お知らせを追加しました");
+        return redirect()
+                ->route('admin.announcement')
+                ->with('success', "お知らせを追加しました");
     }
 
     public function edit($an_id)
     {
         $announcement = Announcement::where('id', '=', $an_id)->first();
         if(!$announcement) {
-            return redirect('/admin/announcement')->with('error', "お知らせがありません");
+            // return redirect('/admin/announcement')->with('error', "お知らせがありません");
+            return redirect()
+                    ->route('admin.announcement')
+                    ->with('error', "お知らせがありません");
         }
         $categories = AnnouncementCategory::orderBy('sort_order')->get();
         return view('admin.announcement.edit')
@@ -103,7 +109,15 @@ class AnnouncementController extends Controller
 
         $announcement = Announcement::where('id', '=', $request->an_id)->first();
         if (!$announcement) {
-            return redirect('/admin/announcement/')->with('error', "お知らせがありません");
+            // リダイレクトの書き方は(3) で統一する
+            // 書き方 (1)
+            // return redirect('/admin/announcement/')->with('error', "お知らせがありません");
+            // 書き方 (2)
+            // return redirect(route('admin.announcement'))->with('error', "お知らせがありません");
+            // 書き方 (3)
+            return redirect()
+                    ->route('admin.announcement')
+                    ->with('error', "お知らせがありません");
         }
 
         $announcement->announcement_category_id = $request->category_id;
@@ -123,7 +137,8 @@ class AnnouncementController extends Controller
         }
         $announcement->save();
 
-        return redirect('/admin/announcement/')
+        return redirect()
+            ->route('admin.announcement')
             ->with('success', "お知らせを更新しました");
     }
 
@@ -131,7 +146,10 @@ class AnnouncementController extends Controller
     {
         $announcement = Announcement::where('id', '=', $request->an_id)->first();
         if (!$announcement) {
-            return redirect('/admin/announcement/')->with('error', "お知らせがありません");
+            // return redirect('/admin/announcement/')->with('error', "お知らせがありません");
+            return redirect()
+                    ->route('admin.announcement')
+                    ->with('error', "お知らせがありません");
         }
         return view('admin.announcement.delete')
                     ->with('announcement', $announcement);
@@ -141,9 +159,15 @@ class AnnouncementController extends Controller
     {
         $announcement = Announcement::where('id', '=', $request->an_id)->first();
         if (!$announcement) {
-            return redirect('/admin/announcement/')->with('error', "お知らせがありません");
+            // return redirect('/admin/announcement/')->with('error', "お知らせがありません");
+            return redirect()
+                    ->route('admin.announcement')
+                    ->with('error', "お知らせがありません");
         }
         $announcement->delete();
-        return redirect('/admin/announcement/')->with('success', "お知らせを削除しました");
+        // return redirect('/admin/announcement/')->with('success', "お知らせを削除しました");
+        return redirect()
+                    ->route('admin.announcement')
+                    ->with('success', "お知らせを削除しました");
     }
 }

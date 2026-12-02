@@ -13,7 +13,6 @@ class AnnouncementCategoryController extends Controller
     {
         $categories = AnnouncementCategory::orderBy('sort_order')
                         ->get();
-        // dd($categories);
         return view('admin.announcement_category.index')
             ->with('categories', $categories);
     }

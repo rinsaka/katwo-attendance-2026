@@ -121,7 +121,7 @@ class PlaceControllerTest extends TestCase
         // 削除できない
         $response = $this->actingAs($admin, 'admin')
                 ->json('DELETE', '/admin/place/99a', [])
-                ->assertRedirect('/admin/dashboard');
+                ->assertRedirect('/admin/place');
         //
         // A を削除し，デフォルトが移行
         $response = $this->actingAs($admin, 'admin')

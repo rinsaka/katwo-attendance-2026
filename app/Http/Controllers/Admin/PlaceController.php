@@ -25,7 +25,10 @@ class PlaceController extends Controller
     {
         $place = Place::where('id', '=', $pid)->first();
         if(!$place) {
-            return redirect('/admin/place/')->with('error', "そのような活動施設がありません");
+            // return redirect('/admin/place/')->with('error', "そのような活動施設がありません");
+            return redirect()
+                ->route('admin.place')
+                ->with('error', "そのような活動施設がありません");
         }
         return view('admin.place.edit')
                 ->with('place', $place);
@@ -52,7 +55,10 @@ class PlaceController extends Controller
 
         $place = Place::where('id', '=', $request->pid)->first();
         if (!$place) {
-            return redirect('/admin/dashboard/')->with('error', "そのような活動施設がありません");
+            // return redirect('/admin/dashboard/')->with('error', "そのような活動施設がありません");
+            return redirect()
+                ->route('admin.place')
+                ->with('error', "そのような活動施設がありません");
         }
         $place->place = $request->place;
         if ($place->default_place == 0 && isset($request->default_place)) {
@@ -66,8 +72,11 @@ class PlaceController extends Controller
         }
 
         $place->save();
-        return redirect()->route('admin.place')
-            ->with('success', "活動施設情報を更新しました");
+        // return redirect()->route('admin.place')
+        //     ->with('success', "活動施設情報を更新しました");
+        return redirect()
+                ->route('admin.place')
+                ->with('success', "活動施設情報を更新しました");
     }
 
     public function create()
@@ -97,8 +106,11 @@ class PlaceController extends Controller
             $place->default_place = 0;
         }
         $place->save();
-        return redirect()->route('admin.place')
-                    ->with('success', "活動施設情報を登録しました");
+        // return redirect()->route('admin.place')
+        //             ->with('success', "活動施設情報を登録しました");
+        return redirect()
+                ->route('admin.place')
+                ->with('success', "活動施設情報を登録しました");
     }
 
     public function delete($pid)
@@ -106,12 +118,18 @@ class PlaceController extends Controller
         // dd("place delete", $pid);
         $place = Place::where('id', '=', $pid)->first();
         if(!$place) {
-            return redirect('/admin/place/')->with('error', "そのような活動施設がありません");
+            // return redirect('/admin/place/')->with('error', "そのような活動施設がありません");
+            return redirect()
+                ->route('admin.place')
+                ->with('error', "そのような活動施設がありません");
         }
         // その施設での登録済活動回数を取得する．
         $cnt = Activity::where('place_id', '=', $pid)->count();
         if ($cnt > 0) {
-            return redirect('/admin/place/'.$pid)->with('error', "この施設での活動が" . $cnt .  "回登録されているので施設情報を削除できません．削除する前にこの施設での活動予定を削除してください．");
+            // return redirect('/admin/place/'.$pid)->with('error', "この施設での活動が" . $cnt .  "回登録されているので施設情報を削除できません．削除する前にこの施設での活動予定を削除してください．");
+            return redirect()
+                ->route('admin.place_edit', [$pid])
+                ->with('error', "この施設での活動が" . $cnt .  "回登録されているので施設情報を削除できません．削除する前にこの施設での活動予定を削除してください．");
         }
         return view('admin.place.delete')
                 ->with('place', $place)
@@ -122,7 +140,10 @@ class PlaceController extends Controller
     {
         $place = Place::where('id', '=', $pid)->first();
         if(!$place) {
-            return redirect('/admin/dashboard/')->with('error', "そのような活動施設がありません");
+            // return redirect('/admin/dashboard/')->with('error', "そのような活動施設がありません");
+            return redirect()
+                ->route('admin.place')
+                ->with('error', "そのような活動施設がありません");
         }
         $place->delete();
         // 削除した後，default_place がなければ，どれかを default_placeにする
@@ -132,13 +153,22 @@ class PlaceController extends Controller
             if ($default_place) {
                 $default_place->default_place = 1;
                 $default_place->save();
-                return redirect('/admin/place/')->with('success', "活動施設情報を削除し，デフォルト活動施設を変更しました");
+                // return redirect('/admin/place/')->with('success', "活動施設情報を削除し，デフォルト活動施設を変更しました");
+                return redirect()
+                    ->route('admin.place')
+                    ->with('success', "活動施設情報を削除し，デフォルト活動施設を変更しました");
             } else {
                 // @codeCoverageIgnoreStart
-                return redirect('/admin/place/')->with('success', "すべての活動施設情報が削除されました");
+                // return redirect('/admin/place/')->with('success', "すべての活動施設情報が削除されました");
+                return redirect()
+                    ->route('admin.place')
+                    ->with('success', "すべての活動施設情報が削除されました");
                 // @codeCoverageIgnoreEnd
             }
         }
-        return redirect('/admin/place/')->with('success', "活動施設情報を削除しました");
+        // return redirect('/admin/place/')->with('success', "活動施設情報を削除しました");
+        return redirect()
+                ->route('admin.place')
+                ->with('success', "活動施設情報を削除しました");
     }
 }

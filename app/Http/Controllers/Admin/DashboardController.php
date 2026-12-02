@@ -24,7 +24,10 @@ class DashboardController extends Controller
     {
         $activity = Activity::where('id', '=', $aid)->first();
         if(!$activity) {
-            return redirect('/admin/dashboard/')->with('error', "そのような活動予定がありません");
+            // return redirect('/admin/dashboard/')->with('error', "そのような活動予定がありません");
+            return redirect()
+                ->route('admin.dashboard')
+                ->with('error', "そのような活動予定がありません");
         }
 
         $times = Time::orderBy('jikan')->get();
@@ -45,7 +48,10 @@ class DashboardController extends Controller
 
         $activity = Activity::where('id', '=', $request->aid)->first();
         if (!$activity) {
-            return redirect('/admin/dashboard/')->with('error', "そのような活動予定がありません");
+            // return redirect('/admin/dashboard/')->with('error', "そのような活動予定がありません");
+            return redirect()
+                ->route('admin.dashboard')
+                ->with('error', "そのような活動予定がありません");
         }
 
         $activity->act_at = date('Y-m-d', strtotime($request->act_at));
@@ -70,8 +76,11 @@ class DashboardController extends Controller
         $activity->note = $request->note;
         $activity->save();
 
-        return redirect('/admin/dashboard/')
-            ->with('success', $activity->act_at . "の活動予定を修正しました");
+        // return redirect('/admin/dashboard/')
+        //     ->with('success', $activity->act_at . "の活動予定を修正しました");
+        return redirect()
+                ->route('admin.dashboard')
+                ->with('success', $activity->act_at . "の活動予定を修正しました");
     }
 
     public function create()
@@ -92,7 +101,10 @@ class DashboardController extends Controller
 
         if ($request->meeting == "1") {
             if ($request->note =="") {
-                return redirect('/admin/activity/create')->with('error', "「活動形態」を指定した場合は，「内容」に会議名などを指定してください");
+                // return redirect('/admin/activity/create')->with('error', "「活動形態」を指定した場合は，「内容」に会議名などを指定してください");
+                return redirect()
+                ->route('admin.act_create')
+                ->with('error', "「活動形態」を指定した場合は，「内容」に会議名などを指定してください");
             }
         }
 
@@ -148,24 +160,36 @@ class DashboardController extends Controller
 
         }
 
-        return redirect('/admin/dashboard/')
-            ->with('success', $activity->act_at . "活動予定を新規登録しました");
+        // return redirect('/admin/dashboard/')
+        //     ->with('success', $activity->act_at . "活動予定を新規登録しました");
+        return redirect()
+                ->route('admin.dashboard')
+                ->with('success', $activity->act_at . "活動予定を新規登録しました");
     }
 
     public function destory(Request $request, $id)
     {
         // dd("destory", $request, $id);
         if($request->confirmation != 'yakuin') {
-            return redirect('/admin/activity/'.$id)->with('error', "確認用文字列を入力してください");
+            // return redirect('/admin/activity/'.$id)->with('error', "確認用文字列を入力してください");
+            return redirect()
+                ->route('admin.act_edit', [$id])
+                ->with('error', "確認用文字列を入力してください");
         }
         $activity = Activity::where('id', '=', $id)->first();
         if (!$activity) {
-            return redirect('/admin/dashboard')->with('error', "そのような活動予定がありません");
+            // return redirect('/admin/dashboard')->with('error', "そのような活動予定がありません");
+            return redirect()
+                ->route('admin.dashboard')
+                ->with('error', "そのような活動予定がありません");
         }
         $activity->delete();  // cascade にしているので関連した attendances も消える
 
-        return redirect('/admin/dashboard')
-                ->with('success', $activity->act_at . " の活動予定を削除しました");
+        // return redirect('/admin/dashboard')
+        //         ->with('success', $activity->act_at . " の活動予定を削除しました");
+        return redirect()
+                ->route('admin.dashboard')
+                ->with('success', $activity->act_at . "の活動予定を削除しました");
 
     }
 }
