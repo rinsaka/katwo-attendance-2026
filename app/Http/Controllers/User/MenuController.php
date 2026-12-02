@@ -16,7 +16,10 @@ class MenuController extends Controller
     {
         $menu = Menu::where('id', '=', $id)->first();
         if (!$menu) {
-            return redirect('/dashboard')->with('status', '練習メニューが見つかりません');
+            // return redirect('/dashboard')->with('status', '練習メニューが見つかりません');
+            return redirect()
+                ->route('dashboard')
+                ->with('error', "練習メニューが見つかりません");
         }
         return view('menu.edit')
                 ->with('menu', $menu);
@@ -31,20 +34,28 @@ class MenuController extends Controller
 
         $menu = Menu::where('id', '=', $request->mid)->first();
         if (!$menu) {
-            return redirect('/dashboard')->with('status', '練習メニューが見つかりません');
+            // return redirect('/dashboard')->with('status', '練習メニューが見つかりません');
+            return redirect()
+                ->route('dashboard')
+                ->with('error', "練習メニューが見つかりません");
         }
         $menu->name = $request->name;
         $menu->menu = $request->menu;
         $menu->save();
 
-        return redirect($request->url)->with('status', '練習メニューを更新しました');
+        // return redirect($request->url)->with('status', '練習メニューを更新しました');
+        return redirect($request->url)
+                ->with('success', "練習メニューを更新しました");
     }
 
     public function create(Request $request)
     {
         $activity = Activity::where('id', '=', $request->aid)->first();
         if (!$activity) {
-            return redirect('/dashboard')->with('status', 'アクティビティが見つかりません');
+            // return redirect('/dashboard')->with('status', 'アクティビティが見つかりません');
+            return redirect()
+                ->route('dashboard')
+                ->with('error', "アクティビティが見つかりません");
         }
         return view('menu.create')
                 ->with('activity', $activity);
@@ -63,7 +74,9 @@ class MenuController extends Controller
         $menu->menu = $request->menu;
         $menu->save();
 
-        return redirect($request->url)->with('status', '練習メニューを登録しました');
+        // return redirect($request->url)->with('status', '練習メニューを登録しました');
+        return redirect($request->url)
+                ->with('success', "練習メニューを登録しました");
     }
 
     /*
@@ -74,7 +87,10 @@ class MenuController extends Controller
     {
         $menu = Menu::where('id', '=', $mid)->first();
         if (!$menu) {
-            return redirect('/dashboard')->with('status', '練習メニューが見つかりません');
+            // return redirect('/dashboard')->with('status', '練習メニューが見つかりません');
+            return redirect()
+                ->route('dashboard')
+                ->with('error', "練習メニューが見つかりません");
         }
         // 日付の取得
         $act_at = date('Y-m-d', strtotime($menu->activity->act_at));
