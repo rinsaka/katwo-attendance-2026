@@ -6,7 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Announcement extends Model
 {
-    protected $appends = ['status'];  // 公開状態
+    protected $appends = [
+        'status',           // 公開状態
+        'status_label',
+    ];
 
     public function getStatusAttribute(): string
     {
@@ -18,6 +21,16 @@ class Announcement extends Model
             return 'closed';
         }
         return 'published';
+    }
+
+    public function getStatusLabelAttribute(): string
+    {
+        return match ($this->status) {
+            'published' => '公開中',
+            'closed' => '公開終了',
+            'preparing' => '未公開',
+            default => '不明',
+        };
     }
 
     public function isNew(): bool

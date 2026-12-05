@@ -42,7 +42,7 @@
                                         </svg>
                                         ({{ $announcement->url }})
                                     @endif
-                                    【{{ $announcement->status }}】
+                                    【{{ $announcement->status_label }}】
                                 </a>
                             @endforeach
                         </ul>
