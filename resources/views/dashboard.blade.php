@@ -314,6 +314,7 @@
                                     <span class="badge bg-warning">更新</span>
                                 @endif
                                 {{ $announcement->announcement }}
+                                ({{ $announcement->url }})
                             </a>
                         @else
                             <li class="list-group-item">
